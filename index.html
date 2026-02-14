@@ -1,0 +1,2380 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>هاكاثون حائل X للابتكار 2025 | Hail X Hackathon</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0f2e9e;
+            --primary-dark: #0a1f6b;
+            --primary-light: #3d5fd4;
+            --secondary: #14cbff;
+            --secondary-dark: #0fa3cc;
+            --secondary-light: #4dd5ff;
+            --accent: #14cbff;
+            --gold: #eab308;
+            --dark: #0a120e;
+            --dark-bg: #0f1813;
+            --light: #f0f4fd;
+            --white: #ffffff;
+            --gradient-1: linear-gradient(135deg, #0f2e9e 0%, #3d5fd4 100%);
+            --gradient-2: linear-gradient(135deg, #14cbff 0%, #4dd5ff 100%);
+            --gradient-3: linear-gradient(135deg, #0f2e9e 0%, #14cbff 100%);
+            --gradient-4: linear-gradient(135deg, #0a1f6b 0%, #0f2e9e 100%);
+            --gradient-dark: linear-gradient(135deg, #050915 0%, #0b1020 50%, #050915 100%);
+        }
+
+        body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            background: var(--white);
+            color: var(--dark);
+            overflow-x: hidden;
+            line-height: 1.8;
+        }
+
+        /* Animated Particles Background - Always Visible */
+        .particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+            background: var(--gradient-dark);
+            pointer-events: none;
+        }
+        
+        .particles-js::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(15, 46, 158, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(20, 203, 255, 0.08) 0%, transparent 50%);
+            animation: moveGradient 15s ease infinite;
+        }
+        
+        @keyframes moveGradient {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.2) rotate(5deg); }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 1.2rem 0;
+            z-index: 2000;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            padding: 0.8rem 0;
+            background: rgba(255, 255, 255, 0.98);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            height: 60px;
+        }
+
+        .logo img {
+            height: 100%;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links li {
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.05rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--gradient-1);
+            transition: width 0.3s ease;
+            border-radius: 3px;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .cta-nav {
+            background: var(--gradient-1);
+            color: white;
+            padding: 0.9rem 2.2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(15, 46, 158, 0.3);
+        }
+
+        .cta-nav:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(15, 46, 158, 0.4);
+        }
+
+        /* Hero with Gradient Background */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            height: 100vh;
+            max-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 8rem 2rem 2rem;
+            margin-top: 0;
+            z-index: 10;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, 
+                rgba(10, 12, 20, 0.6) 0%, 
+                rgba(15, 46, 158, 0.4) 30%,
+                rgba(20, 203, 255, 0.5) 70%, 
+                rgba(10, 15, 25, 0.6) 100%
+            );
+            z-index: 1;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(20, 203, 255, 0.12) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(15, 46, 158, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(20, 203, 255, 0.1) 0%, transparent 50%);
+            z-index: 1;
+            animation: heroGradient 15s ease infinite;
+        }
+
+        @keyframes heroGradient {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.1); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            margin-bottom: 1.2rem;
+            font-weight: 700;
+            font-size: 0.95rem;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            animation: slideDown 1s ease, float 3s ease-in-out infinite;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+            letter-spacing: -2px;
+            animation: slideUp 1s ease 0.2s both;
+            text-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            animation: slideUp 1s ease 0.4s both;
+            opacity: 0.95;
+        }
+
+        .hero-subtitle {
+            font-size: 1.15rem;
+            margin: 0 auto 2rem;
+            max-width: 700px;
+            line-height: 1.7;
+            animation: slideUp 1s ease 0.6s both;
+            opacity: 0.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            animation: slideUp 1s ease 0.8s both;
+            margin-bottom: 3rem;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--primary);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.05rem;
+            transition: all 0.4s ease;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.05rem;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            transition: all 0.4s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-5px);
+        }
+
+        /* Animated Stats */
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            animation: slideUp 1s ease 1s both;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            padding: 1.5rem 1.2rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-20px) scale(1.1);
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .stat-icon {
+            font-size: 2rem;
+            margin-bottom: 0.8rem;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            font-weight: 600;
+            opacity: 0.95;
+        }
+
+        /* Video Section */
+        .video-section {
+            padding: 8rem 3rem;
+            background: transparent;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .video-section .section-badge {
+            background: var(--gradient-1);
+        }
+        
+        .video-section .section-title {
+            color: white;
+        }
+        
+        .video-section .section-subtitle {
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .video-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 30px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.2);
+            margin-top: 3rem;
+            background: #f0f4fd;
+        }
+
+        .video-wrapper iframe,
+        .video-wrapper video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 30px;
+        }
+
+        .video-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .video-placeholder i {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 8rem 3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-header {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            margin-bottom: 5rem;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-badge {
+            display: inline-block;
+            background: var(--gradient-1);
+            color: white;
+            padding: 0.8rem 2.5rem;
+            border-radius: 50px;
+            margin-bottom: 2rem;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            box-shadow: 0 10px 30px rgba(15, 46, 158, 0.3);
+        }
+
+        .section-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+
+        .section-subtitle {
+            font-size: 1.3rem;
+            color: #475569;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 2;
+            font-weight: 500;
+        }
+
+        /* Light sections - White background */
+        .section-light {
+            background: white !important;
+            z-index: 100;
+        }
+        
+        /* Dark sections with white text */
+        .section-dark {
+            background: transparent !important;
+            z-index: 10;
+        }
+        
+        .section-dark .section-title {
+            color: white;
+        }
+        
+        .section-dark .section-subtitle {
+            color: rgba(255, 255, 255, 0.85);
+        }
+        
+        .section-dark .about-grid,
+        .section-dark .prizes-grid,
+        .section-dark .timeline {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* About Cards with Images */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: 3.5rem 2.5rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--gradient-1);
+            transition: all 0.3s ease;
+        }
+
+        .about-card:nth-child(2)::before { background: var(--gradient-2); }
+        .about-card:nth-child(3)::before { background: var(--gradient-3); }
+        .about-card:nth-child(4)::before { background: var(--gradient-4); }
+
+        .about-card:hover::before {
+            width: 100%;
+            opacity: 0.1;
+        }
+
+        .about-card:hover {
+            transform: translateY(-20px) scale(1.05);
+            box-shadow: 0 40px 80px rgba(15, 46, 158, 0.4);
+            border-color: rgba(20, 203, 255, 0.3);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .about-icon-badge {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            width: 70px;
+            height: 70px;
+            background: var(--gradient-1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(15, 46, 158, 0.4);
+            transition: all 0.5s ease;
+        }
+
+        .about-card:nth-child(2) .about-icon-badge { background: var(--gradient-2); }
+        .about-card:nth-child(3) .about-icon-badge { background: var(--gradient-3); }
+        .about-card:nth-child(4) .about-icon-badge { background: var(--gradient-4); }
+
+        .about-icon-badge i {
+            font-size: 2rem;
+            color: white;
+        }
+
+        .about-card:hover .about-icon-badge {
+            transform: scale(1.2) rotate(360deg);
+        }
+
+        .about-card-content {
+            padding-top: 1rem;
+        }
+
+        .about-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: white;
+            font-weight: 700;
+            padding-right: 90px;
+        }
+
+        .about-card p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.9;
+            font-size: 1.05rem;
+            font-weight: 400;
+        }
+
+        /* Tracks with Animated Cards */
+        .tracks-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .track-card {
+            background: white;
+            border-radius: 24px;
+            padding: 2.2rem 2rem;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.1);
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .track-card::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-1);
+            transition: all 0.4s ease;
+        }
+
+        .track-card:nth-child(2)::before { background: var(--gradient-2); }
+        .track-card:nth-child(3)::before { background: var(--gradient-3); }
+        .track-card:nth-child(4)::before { background: var(--gradient-4); }
+
+        .track-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 0 100px 100px 0;
+            border-color: transparent var(--primary) transparent transparent;
+            opacity: 0.05;
+            transition: all 0.3s ease;
+        }
+
+        .track-card:nth-child(2)::after { border-color: transparent var(--secondary) transparent transparent; }
+        .track-card:nth-child(3)::after { border-color: transparent var(--secondary) transparent transparent; }
+        .track-card:nth-child(4)::after { border-color: transparent var(--primary-dark) transparent transparent; }
+
+        .track-card:hover::before {
+            height: 100%;
+            opacity: 0.08;
+        }
+
+        .track-card:hover::after {
+            opacity: 0.1;
+            border-width: 0 150px 150px 0;
+        }
+
+        .track-card:hover {
+            transform: translateY(-20px) scale(1.03);
+            box-shadow: 0 40px 80px rgba(15, 46, 158, 0.25);
+        }
+
+        .track-number {
+            position: absolute;
+            top: 1.5rem;
+            left: 1.5rem;
+            width: 44px;
+            height: 44px;
+            background: var(--gradient-1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: white;
+            box-shadow: 0 5px 16px rgba(15, 46, 158, 0.35);
+            z-index: 10;
+            transition: all 0.5s ease;
+        }
+
+        .track-card:nth-child(2) .track-number { background: var(--gradient-2); }
+        .track-card:nth-child(3) .track-number { background: var(--gradient-3); }
+        .track-card:nth-child(4) .track-number { background: var(--gradient-4); }
+
+        .track-card:hover .track-number {
+            transform: scale(1.2) rotate(360deg);
+        }
+
+        .track-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1.2rem;
+            display: block;
+            transition: all 0.5s ease;
+        }
+
+        .track-card:nth-child(2) .track-icon { color: var(--secondary); }
+        .track-card:nth-child(3) .track-icon { color: var(--secondary); }
+        .track-card:nth-child(4) .track-icon { color: var(--primary-dark); }
+
+        .track-card:hover .track-icon {
+            transform: scale(1.15) rotate(10deg);
+        }
+
+        .track-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+            padding-right: 64px;
+        }
+
+        .track-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .track-content ul {
+            list-style: none;
+        }
+
+        .track-content li {
+            padding: 1rem 0 1rem 2rem;
+            border-bottom: 1px solid #e8f0fe;
+            position: relative;
+            font-size: 1.05rem;
+            transition: all 0.3s ease;
+        }
+
+        .track-content li:last-child {
+            border-bottom: none;
+        }
+
+        .track-content li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .track-card:nth-child(2) .track-content li::before { color: var(--secondary); }
+        .track-card:nth-child(3) .track-content li::before { color: var(--secondary); }
+        .track-card:nth-child(4) .track-content li::before { color: var(--primary-dark); }
+
+        .track-card:hover .track-content li::before {
+            transform: scale(1.2);
+        }
+
+        .track-card:hover .track-content li {
+            padding-left: 2.5rem;
+        }
+
+        /* Timeline */
+        .timeline {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            padding: 3rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 50%;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, 
+                #0f2e9e 0%, #3d5fd4 33%, #14cbff 66%, #0f2e9e 100%
+            );
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            width: 45%;
+            background: white;
+            padding: 2.5rem;
+            border-radius: 25px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+        }
+
+        .timeline-content:hover {
+            transform: scale(1.05);
+            box-shadow: 0 30px 60px rgba(15, 46, 158, 0.2);
+        }
+
+        .timeline-date {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: var(--gradient-1);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 5px 20px rgba(15, 46, 158, 0.3);
+        }
+
+        .timeline-item:nth-child(2) .timeline-date { background: var(--gradient-2); }
+        .timeline-item:nth-child(3) .timeline-date { background: var(--gradient-3); }
+        .timeline-item:nth-child(4) .timeline-date { background: var(--gradient-4); }
+
+        .timeline-dot {
+            position: absolute;
+            right: calc(50% - 20px);
+            width: 40px;
+            height: 40px;
+            background: white;
+            border: 4px solid #0f2e9e;
+            border-radius: 50%;
+            box-shadow: 0 5px 20px rgba(15, 46, 158, 0.5);
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .timeline-dot i {
+            color: #0f2e9e;
+            font-size: 1rem;
+        }
+
+        .timeline-item:nth-child(2) .timeline-dot { border-color: #14cbff; }
+        .timeline-item:nth-child(2) .timeline-dot i { color: #14cbff; }
+        .timeline-item:nth-child(3) .timeline-dot { border-color: #3d5fd4; }
+        .timeline-item:nth-child(3) .timeline-dot i { color: #3d5fd4; }
+        .timeline-item:nth-child(4) .timeline-dot { border-color: #0f2e9e; }
+        .timeline-item:nth-child(4) .timeline-dot i { color: #0f2e9e; }
+
+        /* Criteria Grid */
+        .criteria-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .criteria-card {
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .criteria-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-1);
+        }
+
+        .criteria-card:nth-child(2)::before { background: var(--gradient-2); }
+        .criteria-card:nth-child(3)::before { background: var(--gradient-3); }
+        .criteria-card:nth-child(4)::before { background: var(--gradient-4); }
+        .criteria-card:nth-child(5)::before { background: var(--gradient-1); }
+        .criteria-card:nth-child(6)::before { background: var(--gradient-2); }
+
+        .criteria-card:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 0 25px 50px rgba(15, 46, 158, 0.2);
+        }
+
+        .criteria-icon {
+            font-size: 3.5rem;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .criteria-card:nth-child(2) .criteria-icon { background: var(--gradient-2); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        .criteria-card:nth-child(3) .criteria-icon { background: var(--gradient-3); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        .criteria-card:nth-child(4) .criteria-icon { background: var(--gradient-4); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        .criteria-card:nth-child(5) .criteria-icon { background: var(--gradient-1); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        .criteria-card:nth-child(6) .criteria-icon { background: var(--gradient-2); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+
+        .criteria-percentage {
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        /* Prizes */
+        .prizes-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .prize-card {
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 25px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: all 0.5s ease;
+            position: relative;
+        }
+
+        .prize-card:hover {
+            transform: translateY(-20px) scale(1.05);
+            box-shadow: 0 40px 80px rgba(15, 46, 158, 0.25);
+        }
+
+        .prize-icon {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+            display: block;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .prize-card:hover .prize-icon {
+            animation: none;
+            transform: scale(1.3) rotate(15deg);
+        }
+
+        /* Registration - Glass Design */
+        .registration {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            text-align: center;
+            padding: 6rem 3rem;
+            border-radius: 40px;
+            margin: 6rem 3rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+            z-index: 100;
+        }
+
+        .registration::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(15, 46, 158, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            top: -200px;
+            right: -200px;
+            animation: pulse 6s ease-in-out infinite;
+        }
+
+        .registration::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(20, 203, 255, 0.25) 0%, transparent 70%);
+            border-radius: 50%;
+            bottom: -150px;
+            left: -150px;
+            animation: pulse 8s ease-in-out infinite reverse;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.3); opacity: 0.6; }
+        }
+
+        .registration-content {
+            position: relative;
+            z-index: 3;
+        }
+
+        .registration-content h2 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .registration-content p {
+            font-size: 1.4rem;
+            margin-bottom: 3rem;
+            opacity: 0.95;
+        }
+
+        .countdown {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            max-width: 800px;
+            margin: 3rem auto;
+            position: relative;
+            z-index: 3;
+        }
+
+        .countdown-item {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            padding: 2rem;
+            border-radius: 25px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .countdown-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--gradient-1);
+        }
+
+        .countdown-item:nth-child(2)::before { background: var(--gradient-2); }
+        .countdown-item:nth-child(3)::before { background: var(--gradient-3); }
+        .countdown-item:nth-child(4)::before { background: var(--gradient-4); }
+
+        .countdown-item:hover {
+            transform: translateY(-15px) scale(1.08);
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 20px 40px rgba(15, 46, 158, 0.4);
+        }
+
+        .countdown-item:hover::before {
+            height: 100%;
+            opacity: 0.1;
+        }
+
+        .countdown-number {
+            font-size: 3.5rem;
+            font-weight: 900;
+            display: block;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .countdown-label {
+            font-size: 1rem;
+            font-weight: 600;
+            opacity: 0.9;
+        }
+
+        .countdown-item i {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            display: block;
+            opacity: 0.8;
+            transition: all 0.3s ease;
+        }
+
+        .countdown-item:hover i {
+            transform: scale(1.2);
+            opacity: 1;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--gradient-dark);
+            color: white;
+            padding: 5rem 3rem 2rem;
+            position: relative;
+            z-index: 100;
+        }
+        
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 50%, rgba(15, 46, 158, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 80%, rgba(20, 203, 255, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+            margin-bottom: 3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(15, 46, 158, 0.2);
+            border: 2px solid rgba(20, 203, 255, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            font-size: 1.3rem;
+            color: var(--secondary);
+        }
+
+        .social-icon:hover {
+            background: var(--primary);
+            border-color: var(--secondary);
+            color: white;
+            transform: translateY(-8px) scale(1.15);
+            box-shadow: 0 10px 30px rgba(15, 46, 158, 0.5);
+        }
+        
+        .social-icon svg {
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover svg {
+            transform: scale(1.1);
+        }
+
+        /* Mobile Menu */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            z-index: 2001;
+            padding: 0.5rem;
+        }
+
+        .menu-toggle span {
+            width: 30px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+        
+        nav.scrolled .menu-toggle span {
+            background: var(--primary);
+        }
+
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Scroll to Top Button */
+        .scroll-to-top {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            width: 55px;
+            height: 55px;
+            background: var(--gradient-1);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 10px 30px rgba(15, 46, 158, 0.4);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            transform: translateY(20px);
+        }
+
+        .scroll-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .scroll-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(15, 46, 158, 0.6);
+            background: var(--gradient-3);
+        }
+
+        .scroll-to-top:active {
+            transform: translateY(-2px);
+        }
+
+        /* Chatbot Button */
+        .chatbot-button {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-2);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 10px 30px rgba(20, 203, 255, 0.4);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .chatbot-button:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 15px 40px rgba(20, 203, 255, 0.6);
+        }
+
+        .chatbot-button.active {
+            background: var(--gradient-1);
+        }
+
+        .chatbot-button .fa-robot {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Chatbot Popup */
+        .chatbot-popup {
+            position: fixed;
+            bottom: 90px;
+            right: 2rem;
+            width: 380px;
+            max-width: calc(100vw - 4rem);
+            height: 500px;
+            max-height: calc(100vh - 120px);
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px) scale(0.9);
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .chatbot-popup.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        .chatbot-header {
+            background: var(--gradient-1);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 25px 25px 0 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .chatbot-header h3 {
+            margin: 0;
+            font-size: 1.2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .chatbot-close {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .chatbot-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg);
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            background: #f8f9fa;
+        }
+
+        .chatbot-message {
+            display: flex;
+            gap: 0.8rem;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .chatbot-message.bot {
+            align-self: flex-start;
+        }
+
+        .chatbot-message.user {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .chatbot-message.bot .message-avatar {
+            background: var(--gradient-2);
+            color: white;
+        }
+
+        .chatbot-message.user .message-avatar {
+            background: var(--gradient-1);
+            color: white;
+        }
+
+        .message-content {
+            max-width: 75%;
+            padding: 1rem 1.2rem;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .chatbot-message.bot .message-content {
+            background: white;
+            color: var(--dark);
+            border: 1px solid #e5e7eb;
+        }
+
+        .chatbot-message.user .message-content {
+            background: var(--gradient-1);
+            color: white;
+        }
+
+        .chatbot-input-area {
+            padding: 1.5rem;
+            border-top: 1px solid #e5e7eb;
+            display: flex;
+            gap: 0.8rem;
+            background: white;
+            border-radius: 0 0 25px 25px;
+        }
+
+        .chatbot-input {
+            flex: 1;
+            padding: 0.9rem 1.2rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 25px;
+            font-size: 0.95rem;
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .chatbot-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(15, 46, 158, 0.1);
+        }
+
+        .chatbot-send {
+            width: 45px;
+            height: 45px;
+            background: var(--gradient-1);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .chatbot-send:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(15, 46, 158, 0.4);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .chatbot-popup {
+                width: calc(100vw - 2rem);
+                right: 1rem;
+                bottom: 80px;
+                height: 450px;
+            }
+
+            .chatbot-button {
+                right: 1rem;
+                bottom: 1.5rem;
+                width: 55px;
+                height: 55px;
+                font-size: 1.6rem;
+            }
+
+            .scroll-to-top {
+                left: 1rem;
+                bottom: 1.5rem;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .hero-stats, .prizes-grid, .footer-content, .countdown {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .criteria-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero { 
+                padding-top: 120px;
+                padding-left: 1.5rem;
+                padding-right: 1.5rem;
+                padding-bottom: 3rem;
+                min-height: auto;
+                height: auto;
+                max-height: none;
+                overflow: visible;
+                align-items: flex-start;
+                justify-content: center;
+            }
+            
+            .hero-content {
+                margin-top: 0;
+                padding-top: 1rem;
+                width: 100%;
+            }
+            
+            /* Optimize animations for mobile */
+            .hero-badge {
+                opacity: 0;
+                transform: translateY(-20px);
+                animation: slideDown 0.6s ease 0.1s forwards, float 3s ease-in-out 1s infinite;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+                opacity: 0;
+                transform: translateY(20px);
+                animation: slideUp 0.6s ease 0.2s forwards;
+            }
+            
+            .hero h2 {
+                font-size: 1.5rem;
+                opacity: 0;
+                transform: translateY(20px);
+                animation: slideUp 0.6s ease 0.3s forwards;
+            }
+            
+            .hero-subtitle {
+                font-size: 1rem;
+                opacity: 0;
+                transform: translateY(20px);
+                animation: slideUp 0.6s ease 0.4s forwards;
+            }
+            
+            .hero-buttons {
+                opacity: 0;
+                transform: translateY(20px);
+                animation: slideUp 0.6s ease 0.5s forwards;
+            }
+            
+            .hero-stats {
+                opacity: 0;
+                transform: translateY(20px);
+                animation: slideUp 0.6s ease 0.6s forwards;
+            }
+            
+            .stat-card {
+                opacity: 0;
+                transform: translateY(10px);
+                animation: slideUp 0.5s ease forwards;
+            }
+            
+            .stat-card:nth-child(1) { animation-delay: 0.7s; }
+            .stat-card:nth-child(2) { animation-delay: 0.8s; }
+            .stat-card:nth-child(3) { animation-delay: 0.9s; }
+            .stat-card:nth-child(4) { animation-delay: 1s; }
+            
+            .stat-icon {
+                animation: bounce 2s ease-in-out infinite;
+            }
+            
+            .section-title { font-size: 2.5rem; }
+            .hero-stats, .about-grid, .tracks-grid, .criteria-grid, .prizes-grid, .footer-content, .countdown {
+                grid-template-columns: 1fr;
+            }
+            
+            /* Navigation Responsive */
+            nav {
+                padding: 1rem 0;
+            }
+            
+            nav.scrolled {
+                padding: 0.6rem 0;
+            }
+            
+            .nav-container {
+                padding: 0 1.5rem;
+            }
+            
+            .logo {
+                height: 40px;
+            }
+            
+            .cta-nav {
+                display: none;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 320px;
+                height: 100vh;
+                background: rgba(15, 23, 42, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 5rem 2rem 2rem;
+                transition: right 0.4s ease;
+                gap: 0;
+                box-shadow: -5px 0 20px rgba(0, 0, 0, 0.3);
+            }
+            
+            .nav-links li {
+                width: 100%;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            
+            .nav-links li:last-child {
+                border-bottom: none;
+            }
+            
+            .nav-links a {
+                color: white;
+                display: block;
+                padding: 1.2rem 0;
+                font-size: 1.1rem;
+                width: 100%;
+            }
+            
+            .nav-links a::after {
+                display: none;
+            }
+            
+            .nav-links.active { 
+                right: 0; 
+            }
+            
+            .menu-toggle { 
+                display: flex; 
+            }
+            
+            .timeline::before { right: 20px; }
+            .timeline-content { width: calc(100% - 80px); }
+            .timeline-item { flex-direction: row !important; }
+            .timeline-dot { right: 5px !important; }
+        }
+        
+        @media (max-width: 480px) {
+            .hero {
+                padding-top: 110px;
+            }
+            
+            .nav-container {
+                padding: 0 1rem;
+            }
+            
+            .logo {
+                height: 35px;
+            }
+            
+            .nav-links {
+                width: 85%;
+                padding: 4rem 1.5rem 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Particles Background -->
+    <div class="particles-js" id="particles-js"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="images/hail-hackathon-logo.png" alt="HailX - هاكاثون حائل">
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#video">الفيديو</a></li>
+                <li><a href="#about">عن الهاكاثون</a></li>
+                <li><a href="#tracks">المسارات</a></li>
+                <li><a href="#timeline">الجدول الزمني</a></li>
+                <li><a href="#prizes">الجوائز</a></li>
+            </ul>
+            <a href="https://hailx.untapsaudi.com/programs/hail-hachathon" target="_blank" class="cta-nav">سجل الآن</a>
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero with Video Background -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-star"></i>
+                <span>انطلاقة جديدة نحو الابتكار المستدام</span>
+            </div>
+            <h1>هاكاثون حائل X</h1>
+            <h2>للابتكار 2025</h2>
+            <p class="hero-subtitle">
+                منصة سنوية وطنية لاكتشاف المواهب وتحفيز العقول وربطها بأهداف التنمية الاقتصادية والاجتماعية في منطقة حائل
+            </p>
+            <div class="hero-buttons">
+                <a href="https://hailx.untapsaudi.com/programs/hail-hachathon" target="_blank" class="btn-primary">
+                    <i class="fas fa-paper-plane"></i>
+                    <span>سجل الآن</span>
+                </a>
+                <a href="#about" class="btn-secondary">
+                    <i class="fas fa-play-circle"></i>
+                    <span>اكتشف المزيد</span>
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <i class="fas fa-users stat-icon"></i>
+                    <span class="stat-number" data-target="3000">0</span>
+                    <span class="stat-label">متقدم ومتقدمة</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-user-check stat-icon"></i>
+                    <span class="stat-number" data-target="360">0</span>
+                    <span class="stat-label">مشارك مختار</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-trophy stat-icon"></i>
+                    <span class="stat-number" data-target="20">0</span>
+                    <span class="stat-label">مشروع نهائي</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-handshake stat-icon"></i>
+                    <span class="stat-number" data-target="20">0</span>
+                    <span class="stat-label">جهة راعية</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Section -->
+    <section class="video-section reveal" id="video">
+        <div class="video-container">
+            <div class="section-header">
+                <div class="section-badge">شاهد الفيديو</div>
+                <h2 class="section-title">تعرف على هاكاثون حائل</h2>
+                <p class="section-subtitle">
+                    اكتشف كيف يمكنك أن تكون جزءاً من أكبر حدث للابتكار في منطقة حائل
+                </p>
+            </div>
+            <div class="video-wrapper">
+                <!-- Hackathon Promo Video with Controls -->
+                <iframe src="https://www.youtube.com/embed/7adPHNWvWu0?controls=1&rel=0&modestbranding=1" title="Hackathon Innovation Video" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" referrerpolicy="strict-origin-when-cross-origin" style="border-radius: 30px;">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="reveal section-dark">
+        <div class="section-header">
+            <div class="section-badge">من نحن</div>
+            <h2 class="section-title">أهداف الهاكاثون</h2>
+            <p class="section-subtitle">
+                نسعى لتحفيز الابتكار المحلي وتطوير حلول إبداعية تخدم منطقة حائل
+            </p>
+        </div>
+        <div class="about-grid">
+            <div class="about-card">
+                <div class="about-icon-badge">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+                <div class="about-card-content">
+                    <h3>إنشاء حلول قابلة للتنفيذ</h3>
+                    <p>تطوير حلول تقنية مبتكرة تعالج التحديات الحقيقية في المنطقة وقابلة للتطبيق على أرض الواقع</p>
+                </div>
+            </div>
+            <div class="about-card">
+                <div class="about-icon-badge">
+                    <i class="fas fa-rocket"></i>
+                </div>
+                <div class="about-card-content">
+                    <h3>تعزيز الابتكار المحلي</h3>
+                    <p>دعم ثقافة الابتكار والإبداع في المجتمع المحلي وتحفيز التحول الرقمي في القطاعات الحيوية</p>
+                </div>
+            </div>
+            <div class="about-card">
+                <div class="about-icon-badge">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="about-card-content">
+                    <h3>تمكين المواهب المحلية</h3>
+                    <p>اكتشاف المواهب الشابة وتمكينها من تحقيق طموحاتها في مجالات التقنية وريادة الأعمال</p>
+                </div>
+            </div>
+            <div class="about-card">
+                <div class="about-icon-badge">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <div class="about-card-content">
+                    <h3>تحقيق الاستدامة</h3>
+                    <p>المساهمة في تحقيق مستهدفات رؤية 2030 وتعزيز التنمية المستدامة في منطقة حائل</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tracks Section -->
+    <section id="tracks" class="reveal section-light">
+        <div class="section-header">
+            <div class="section-badge">المسارات</div>
+            <h2 class="section-title">مسارات الهاكاثون</h2>
+            <p class="section-subtitle">
+                أربعة مسارات رئيسية تغطي القطاعات الحيوية في منطقة حائل
+            </p>
+        </div>
+        <div class="tracks-grid">
+            <div class="track-card">
+                <div class="track-number">01</div>
+                <i class="fas fa-mountain track-icon"></i>
+                <h3 class="track-title">مسار السياحة</h3>
+                <div class="track-content">
+                    <ul>
+                        <li>تحفيز السياحة البيئية</li>
+                        <li>تحفيز السياحة التراثية</li>
+                        <li>منظمي الرحلات</li>
+                        <li>الرحلات الافتراضية VR/AR</li>
+                        <li>المتاحف الرقمية</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="track-card">
+                <div class="track-number">02</div>
+                <i class="fas fa-recycle track-icon"></i>
+                <h3 class="track-title">مسار الاستدامة</h3>
+                <div class="track-content">
+                    <ul>
+                        <li>حلول الحد من التلوث</li>
+                        <li>إعادة التدوير الذكي</li>
+                        <li>تتبع البصمة الكربونية</li>
+                        <li>حلول كفاءة الطاقة</li>
+                        <li>تطبيقات الاقتصاد الدائري</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="track-card">
+                <div class="track-number">03</div>
+                <i class="fas fa-tractor track-icon"></i>
+                <h3 class="track-title">مسار الزراعة الرقمية</h3>
+                <div class="track-content">
+                    <ul>
+                        <li>الكشف عن الآفات الزراعية</li>
+                        <li>حلول الحصاد الذكي</li>
+                        <li>حلول الري الذكية</li>
+                        <li>إدارة العمليات الزراعية</li>
+                        <li>التسويق الزراعي الرقمي</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="track-card">
+                <div class="track-number">04</div>
+                <i class="fas fa-traffic-light track-icon"></i>
+                <h3 class="track-title">مسار السلامة المرورية</h3>
+                <div class="track-content">
+                    <ul>
+                        <li>أنظمة الإنذار المبكر</li>
+                        <li>إدارة المرور بالذكاء الاصطناعي</li>
+                        <li>تحسين الاستجابة للطوارئ</li>
+                        <li>تحليل بيانات الحوادث</li>
+                        <li>حلول استباقية ذكية</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline -->
+    <section id="timeline" class="reveal section-dark">
+        <div class="section-header">
+            <div class="section-badge">الجدول الزمني</div>
+            <h2 class="section-title">رحلة الهاكاثون</h2>
+            <p class="section-subtitle">من التخطيط حتى الحفل الختامي - رحلة كاملة نحو الابتكار</p>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <span class="timeline-date">
+                        <i class="fas fa-calendar-check"></i>
+                        سبتمبر 2025
+                    </span>
+                    <h3>الإطلاق الرسمي</h3>
+                    <p>الإعلان عن فتح التسجيل وإطلاق منصة التسجيل للمشاركين واستقطاب المشاركين</p>
+                </div>
+                <div class="timeline-dot">
+                    <i class="fas fa-rocket"></i>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <span class="timeline-date">
+                        <i class="fas fa-filter"></i>
+                        أكتوبر 2025
+                    </span>
+                    <h3>الفرز واختيار المشاركين</h3>
+                    <p>عمل الفرز الأولي إلكترونياً واختيار المشاركين المتأهلين</p>
+                </div>
+                <div class="timeline-dot">
+                    <i class="fas fa-users"></i>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <span class="timeline-date">
+                        <i class="fas fa-code"></i>
+                        نوفمبر 2025
+                    </span>
+                    <h3>تنفيذ فعاليات الهاكاثون</h3>
+                    <p>تنظيم ورش عمل تقنية والعمل على تطوير الحلول التقنية</p>
+                </div>
+                <div class="timeline-dot">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <span class="timeline-date">
+                        <i class="fas fa-trophy"></i>
+                        نوفمبر 2025
+                    </span>
+                    <h3>يوم العرض الختامي</h3>
+                    <p>تقديم العروض أمام لجنة التحكيم وإعلان الفائزين</p>
+                </div>
+                <div class="timeline-dot">
+                    <i class="fas fa-award"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Criteria -->
+    <section id="criteria" class="reveal section-light">
+        <div class="section-header">
+            <div class="section-badge">التقييم</div>
+            <h2 class="section-title">معايير التحكيم</h2>
+            <p class="section-subtitle">معايير واضحة وشفافة لضمان اختيار أفضل المشاريع</p>
+        </div>
+        <div class="criteria-grid">
+            <div class="criteria-card">
+                <i class="fas fa-lightbulb criteria-icon"></i>
+                <span class="criteria-percentage">25%</span>
+                <h3>الابتكار والإبداع</h3>
+                <p>مدى تفرد الفكرة وتميزها عن الحلول التقليدية</p>
+            </div>
+            <div class="criteria-card">
+                <i class="fas fa-bullseye criteria-icon"></i>
+                <span class="criteria-percentage">20%</span>
+                <h3>ملاءمة الحل</h3>
+                <p>مدى وضوح المشكلة وفعالية الحل في معالجتها</p>
+            </div>
+            <div class="criteria-card">
+                <i class="fas fa-code criteria-icon"></i>
+                <span class="criteria-percentage">20%</span>
+                <h3>التنفيذ التقني</h3>
+                <p>مستوى التقدم التقني واكتمال النموذج</p>
+            </div>
+            <div class="criteria-card">
+                <i class="fas fa-chart-line criteria-icon"></i>
+                <span class="criteria-percentage">15%</span>
+                <h3>قابلية التوسع</h3>
+                <p>إمكانية تطوير المشروع وتحويله إلى منتج</p>
+            </div>
+            <div class="criteria-card">
+                <i class="fas fa-presentation criteria-icon"></i>
+                <span class="criteria-percentage">10%</span>
+                <h3>جودة العرض</h3>
+                <p>قدرة الفريق على شرح الفكرة بوضوح</p>
+            </div>
+            <div class="criteria-card">
+                <i class="fas fa-heart criteria-icon"></i>
+                <span class="criteria-percentage">10%</span>
+                <h3>الأثر والأهمية</h3>
+                <p>مدى تأثير الحل على المجتمع المستهدف</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prizes -->
+    <section id="prizes" class="reveal section-dark">
+        <div class="section-header">
+            <div class="section-badge">الجوائز</div>
+            <h2 class="section-title">جوائز استثنائية بانتظارك</h2>
+            <p class="section-subtitle">مكافآت قيمة ودعم حقيقي للفائزين في كل مسار</p>
+        </div>
+        <div class="prizes-grid">
+            <div class="prize-card">
+                <i class="fas fa-medal prize-icon" style="color: #FFD700;"></i>
+                <h3 class="prize-rank">المركز الأول</h3>
+                <p>جوائز نقدية كبيرة ودروع تقديرية وفرص استثمارية</p>
+            </div>
+            <div class="prize-card">
+                <i class="fas fa-medal prize-icon" style="color: #C0C0C0;"></i>
+                <h3 class="prize-rank">المركز الثاني</h3>
+                <p>جوائز نقدية قيمة ودعم لتطوير المشروع</p>
+            </div>
+            <div class="prize-card">
+                <i class="fas fa-medal prize-icon" style="color: #CD7F32;"></i>
+                <h3 class="prize-rank">المركز الثالث</h3>
+                <p>جوائز نقدية مميزة وشهادات تقدير</p>
+            </div>
+            <div class="prize-card">
+                <i class="fas fa-star prize-icon" style="color: #0f2e9e;"></i>
+                <h3 class="prize-rank">جوائز خاصة</h3>
+                <p>أفضل عرض وأفضل حل تقني وأفضل فريق</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration -->
+    <section class="registration" id="register">
+        <div class="registration-content">
+            <h2>هل أنت مستعد للانضمام؟</h2>
+            <p>لا تفوت فرصة المشاركة في أكبر حدث للابتكار في منطقة حائل</p>
+            <div class="countdown">
+                <div class="countdown-item">
+                    <i class="fas fa-calendar-day"></i>
+                    <span class="countdown-number" id="days">00</span>
+                    <span class="countdown-label">يوم</span>
+                </div>
+                <div class="countdown-item">
+                    <i class="fas fa-clock"></i>
+                    <span class="countdown-number" id="hours">00</span>
+                    <span class="countdown-label">ساعة</span>
+                </div>
+                <div class="countdown-item">
+                    <i class="fas fa-hourglass-half"></i>
+                    <span class="countdown-number" id="minutes">00</span>
+                    <span class="countdown-label">دقيقة</span>
+                </div>
+                <div class="countdown-item">
+                    <i class="fas fa-stopwatch"></i>
+                    <span class="countdown-number" id="seconds">00</span>
+                    <span class="countdown-label">ثانية</span>
+                </div>
+            </div>
+            <a href="https://hailx.untapsaudi.com/programs/hail-hachathon" target="_blank" class="btn-primary" style="background: var(--gradient-1); color: white; box-shadow: 0 20px 60px rgba(15, 46, 158, 0.5); position: relative; z-index: 3;">
+                <i class="fas fa-paper-plane"></i>
+                <span>سجل الآن في المنصة</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>هاكاثون حائل 2025</h3>
+                <p>منصة سنوية وطنية لاكتشاف المواهب وتحفيز العقول</p>
+                <div class="social-links">
+                    <a href="#" class="social-icon" title="X (Twitter)">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-icon" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" class="social-icon" title="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>روابط سريعة</h3>
+                <a href="#about" style="display: block; margin: 0.5rem 0; color: rgba(255,255,255,0.7);">عن الهاكاثون</a>
+                <a href="#tracks" style="display: block; margin: 0.5rem 0; color: rgba(255,255,255,0.7);">المسارات</a>
+                <a href="#timeline" style="display: block; margin: 0.5rem 0; color: rgba(255,255,255,0.7);">الجدول الزمني</a>
+                <a href="#prizes" style="display: block; margin: 0.5rem 0; color: rgba(255,255,255,0.7);">الجوائز</a>
+            </div>
+            <div class="footer-section">
+                <h3>الفئات المستهدفة</h3>
+                <p style="margin: 0.5rem 0; color: rgba(255,255,255,0.7);">طلاب الجامعات</p>
+                <p style="margin: 0.5rem 0; color: rgba(255,255,255,0.7);">رواد الأعمال</p>
+                <p style="margin: 0.5rem 0; color: rgba(255,255,255,0.7);">المهتمين بالتقنية</p>
+            </div>
+            <div class="footer-section">
+                <h3>تواصل معنا</h3>
+                <p style="margin: 0.5rem 0; color: rgba(255,255,255,0.7);"><i class="fas fa-envelope"></i> info@innvotra.com</p>
+                <p style="margin: 0.5rem 0; color: rgba(255,255,255,0.7);"><i class="fas fa-globe"></i> www.innvotra.com</p>
+                <p style="margin: 0.5rem 0; color: rgba(255,255,255,0.7);"><i class="fas fa-map-marker-alt"></i> منطقة حائل</p>
+            </div>
+        </div>
+        <div style="text-align: center; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.6);">
+            <p>© 2025 هاكاثون حائل X للابتكار. جميع الحقوق محفوظة</p>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-to-top" id="scrollToTop" aria-label="العودة للأعلى">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Chatbot Button -->
+    <button class="chatbot-button" id="chatbotButton" aria-label="الدردشة">
+        <i class="fas fa-robot"></i>
+    </button>
+
+    <!-- Chatbot Popup -->
+    <div class="chatbot-popup" id="chatbotPopup">
+        <div class="chatbot-header">
+            <h3>
+                <i class="fas fa-robot"></i>
+                <span>مرحباً، كيف يمكنني مساعدتك؟</span>
+            </h3>
+            <button class="chatbot-close" id="chatbotClose" aria-label="إغلاق">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="chatbot-message bot">
+                <div class="message-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="message-content">
+                    مرحباً بك في هاكاثون حائل X للابتكار 2025! 👋
+                    <br><br>
+                    كيف يمكنني مساعدتك اليوم؟
+                </div>
+            </div>
+        </div>
+        <div class="chatbot-input-area">
+            <input type="text" class="chatbot-input" id="chatbotInput" placeholder="اكتب رسالتك هنا...">
+            <button class="chatbot-send" id="chatbotSend" aria-label="إرسال">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Particles JS -->
+    <script src="js/particles.min.js"></script>
+    <script>
+        // Particles - Darker Background
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 100, density: { enable: true, value_area: 800 } },
+                color: { value: '#14cbff' },
+                shape: { type: 'circle' },
+                opacity: { value: 0.5, random: true, anim: { enable: true, speed: 1, opacity_min: 0.1 } },
+                size: { value: 4, random: true, anim: { enable: true, speed: 3, size_min: 0.5 } },
+                line_linked: { enable: true, distance: 150, color: '#0f2e9e', opacity: 0.4, width: 1.5 },
+                move: { enable: true, speed: 2.5, direction: 'none', random: true, straight: false, out_mode: 'out', bounce: false }
+            },
+            interactivity: {
+                detect_on: 'canvas',
+                events: { 
+                    onhover: { enable: true, mode: 'grab' }, 
+                    onclick: { enable: true, mode: 'push' },
+                    resize: true
+                },
+                modes: { 
+                    grab: { distance: 140, line_linked: { opacity: 0.8 } },
+                    push: { particles_nb: 4 },
+                    remove: { particles_nb: 2 }
+                }
+            },
+            retina_detect: true
+        });
+
+        // Navigation
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            navbar.classList.toggle('scrolled', window.scrollY > 100);
+            
+            // Show/hide scroll to top button
+            const scrollToTop = document.getElementById('scrollToTop');
+            if (window.scrollY > 300) {
+                scrollToTop.classList.add('visible');
+            } else {
+                scrollToTop.classList.remove('visible');
+            }
+        });
+
+        // Mobile Menu
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        const navLinksItems = navLinks.querySelectorAll('a');
+        
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            navLinks.classList.toggle('active');
+            document.body.style.overflow = navLinks.classList.contains('active') ? 'hidden' : '';
+        });
+
+        // Close menu when clicking on a link
+        navLinksItems.forEach(link => {
+            link.addEventListener('click', () => {
+                menuToggle.classList.remove('active');
+                navLinks.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!navLinks.contains(e.target) && !menuToggle.contains(e.target)) {
+                menuToggle.classList.remove('active');
+                navLinks.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Scroll to Top functionality
+        const scrollToTopBtn = document.getElementById('scrollToTop');
+        scrollToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Chatbot functionality
+        const chatbotButton = document.getElementById('chatbotButton');
+        const chatbotPopup = document.getElementById('chatbotPopup');
+        const chatbotClose = document.getElementById('chatbotClose');
+        const chatbotInput = document.getElementById('chatbotInput');
+        const chatbotSend = document.getElementById('chatbotSend');
+        const chatbotMessages = document.getElementById('chatbotMessages');
+
+        // Toggle chatbot popup
+        chatbotButton.addEventListener('click', () => {
+            chatbotPopup.classList.toggle('active');
+            chatbotButton.classList.toggle('active');
+        });
+
+        chatbotClose.addEventListener('click', () => {
+            chatbotPopup.classList.remove('active');
+            chatbotButton.classList.remove('active');
+        });
+
+        // Send message function
+        function sendMessage() {
+            const message = chatbotInput.value.trim();
+            if (!message) return;
+
+            // Add user message
+            addMessage(message, 'user');
+            chatbotInput.value = '';
+
+            // Simulate bot response (you can replace this with actual chatbot API)
+            setTimeout(() => {
+                const responses = [
+                    'شكراً لاهتمامك! يمكنك زيارة صفحة التسجيل للمزيد من المعلومات.',
+                    'للأسئلة التفصيلية، يرجى التواصل معنا عبر البريد الإلكتروني: info@innvotra.com',
+                    'يمكنك الاطلاع على المسارات والجدول الزمني في الصفحة الرئيسية.',
+                    'شكراً لتواصلك معنا! نحن هنا لمساعدتك في أي استفسار.'
+                ];
+                const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+                addMessage(randomResponse, 'bot');
+            }, 1000);
+        }
+
+        function addMessage(text, type) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `chatbot-message ${type}`;
+            
+            const avatar = document.createElement('div');
+            avatar.className = 'message-avatar';
+            avatar.innerHTML = type === 'bot' ? '<i class="fas fa-robot"></i>' : '<i class="fas fa-user"></i>';
+            
+            const content = document.createElement('div');
+            content.className = 'message-content';
+            content.textContent = text;
+            
+            messageDiv.appendChild(avatar);
+            messageDiv.appendChild(content);
+            chatbotMessages.appendChild(messageDiv);
+            
+            // Scroll to bottom
+            chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+        }
+
+        // Send on button click
+        chatbotSend.addEventListener('click', sendMessage);
+
+        // Send on Enter key
+        chatbotInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        // Close popup when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!chatbotPopup.contains(e.target) && !chatbotButton.contains(e.target)) {
+                chatbotPopup.classList.remove('active');
+                chatbotButton.classList.remove('active');
+            }
+        });
+
+        // Scroll Reveal
+        const reveals = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.15 });
+        reveals.forEach(el => revealObserver.observe(el));
+
+        // Countdown
+        function updateCountdown() {
+            const target = new Date('2026-03-01T00:00:00').getTime();
+            const now = new Date().getTime();
+            const diff = target - now;
+            document.getElementById('days').textContent = Math.floor(diff / (1000*60*60*24)).toString().padStart(2,'0');
+            document.getElementById('hours').textContent = Math.floor((diff % (1000*60*60*24)) / (1000*60*60)).toString().padStart(2,'0');
+            document.getElementById('minutes').textContent = Math.floor((diff % (1000*60*60)) / (1000*60)).toString().padStart(2,'0');
+            document.getElementById('seconds').textContent = Math.floor((diff % (1000*60)) / 1000).toString().padStart(2,'0');
+        }
+
+        // Stats Counter
+        function animateStats() {
+            document.querySelectorAll('.stat-number').forEach(stat => {
+                const target = parseInt(stat.getAttribute('data-target'));
+                let current = 0;
+                const increment = target / 100;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        stat.textContent = target;
+                        clearInterval(timer);
+                    } else {
+                        stat.textContent = Math.floor(current);
+                    }
+                }, 20);
+            });
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+            setTimeout(animateStats, 500);
+        });
+    </script>
+
+
+</body></html>
